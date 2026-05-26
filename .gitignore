@@ -1,0 +1,38 @@
+# ==============================================================================
+# Splunk-Specific Git Ignore Rules
+# ==============================================================================
+
+# 1. Critical Security: Never track active production configurations
+**/local/
+*splunk.secret
+*.secret
+
+# 2. Critical Security: Block all cryptographic keys and certificates
+*.pem
+*.key
+*.csr
+*.crt
+*.p12
+*.der
+*.pkcs12
+
+# 3. App Infrastructure & State: Ignore Splunk app build directories
+# (Only keep the 'default' folder and metadata if building an app structure)
+**/bin/
+**/lookups/*.csv
+!**/lookups/*.csv.example
+**/metadata/local.meta
+
+# 4. Splunk Operational Runtime
+*.log
+*.swp
+*.bak
+.DS_Store
+Thumbs.db
+
+# 5. Local Python Environments (if running Splunk SDK/Modular inputs)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
